@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Munich Waka Shop KZ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --black: #000000;
+  --near-black: #0c0c0c;
+  --off-white: #f2f0eb;
+  --cream: #e8e4dc;
+  --muted: #666;
+  --muted2: #444;
+  --purple: #7c3aed;
+  --accent: #a78bfa;
+  --cyan: #06b6d4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--off-white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─────────────────────────────────────
+   CUSTOM CURSOR
+───────────────────────────────────── */
+.cur-dot {
+  position: fixed; width: 8px; height: 8px;
+  background: var(--off-white); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s, background .25s;
+}
+.cur-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1px solid rgba(242,240,235,.35);
+  border-radius: 50%; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: border-color .3s, width .3s, height .3s, background .3s;
+}
+.cur-ring.hov {
+  width: 56px; height: 56px;
+  border-color: var(--accent);
+  background: rgba(124,58,237,.06);
+}
+
+/* ─────────────────────────────────────
+   INTRO SCREEN
+───────────────────────────────────── */
+#intro {
+  position: fixed; inset: 0; z-index: 2000;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.intro-names {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0;
+  pointer-events: none;
+}
+.intro-name-row {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 900; letter-spacing: -.03em;
+  color: rgba(242,240,235,.06);
+  line-height: 1.0;
+  white-space: nowrap;
+  animation: introNamesFade 2.2s ease forwards;
+}
+@keyframes introNamesFade {
+  0%   { color: rgba(242,240,235,.02); }
+  50%  { color: rgba(242,240,235,.08); }
+  100% { color: rgba(242,240,235,.04); }
+}
+.intro-center {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
+}
+.intro-logo {
+  width: 72px; height: 72px; object-fit: contain; border-radius: 14px;
+  opacity: 0;
+  animation: introLogoIn .5s .3s cubic-bezier(.4,0,.2,1) forwards;
+  filter: drop-shadow(0 0 18px rgba(167,139,250,.5));
+}
+@keyframes introLogoIn { to { opacity: 1; } }
+.intro-wordmark {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(.6rem, 1vw, .72rem);
+  font-weight: 700; letter-spacing: .35em; text-transform: uppercase;
+  color: rgba(242,240,235,.4);
+  overflow: hidden;
+}
+.intro-wordmark span {
+  display: inline-block;
+  animation: introWmReveal .7s .7s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes introWmReveal {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.intro-progress-wrap {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: rgba(242,240,235,.06);
+}
+.intro-progress-bar {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--purple), var(--accent), var(--cyan));
+  transition: width .05s linear;
+}
+.intro-counter {
+  position: absolute; bottom: 1.8rem; right: 2.5rem;
+  font-size: .65rem; font-weight: 700; letter-spacing: .12em;
+  color: var(--muted2);
+}
+.intro-exit {
+  animation: introExit .8s cubic-bezier(.76,0,.24,1) forwards;
+}
+@keyframes introExit {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
+/* ─────────────────────────────────────
+   NAV
+───────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  padding: clamp(1.2rem,2.5vw,1.8rem) clamp(1.5rem,4vw,3rem);
+  display: flex; align-items: center; justify-content: space-between;
+  mix-blend-mode: difference;
+  transition: padding .4s ease;
+}
+nav.solid {
+  mix-blend-mode: normal;
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(242,240,235,.06);
+  padding-top: .9rem; padding-bottom: .9rem;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-brand img {
+  width: 30px; height: 30px; object-fit: contain; border-radius: 7px;
+  filter: invert(1) brightness(2);
+}
+.nav-brand-text {
+  font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--off-white);
+}
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--off-white); text-decoration: none; transition: opacity .3s;
+}
+.nav-links a:hover { opacity: .45; }
+.nav-right { display: flex; align-items: center; gap: 1.2rem; }
+.lang-grp { display: flex; gap: .6rem; }
+.lbtn {
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--off-white); background: none; border: none; cursor: none;
+  padding: 3px 0; border-bottom: 1px solid transparent; transition: border-color .25s;
+}
+.lbtn.on { border-bottom-color: var(--off-white); }
+.nav-tg {
+  font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--off-white); text-decoration: none;
+  border: 1px solid rgba(242,240,235,.3); border-radius: 100px;
+  padding: 8px 18px; transition: all .3s;
+}
+.nav-tg:hover { background: var(--off-white); color: var(--black); }
+.ham {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: none; padding: 4px;
+}
+.ham span { display: block; width: 20px; height: 1.5px; background: var(--off-white); transition: all .3s; }
+.ham.x span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.ham.x span:nth-child(2) { opacity: 0; }
+.ham.x span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+/* mobile menu */
+.mob-menu {
+  display: none; position: fixed; inset: 0; z-index: 250;
+  background: var(--black);
+  flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  padding: 6rem clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,5vw,4rem);
+}
+.mob-menu.open { display: flex; }
+.mob-menu a {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 700; font-style: italic;
+  color: rgba(242,240,235,.25); text-decoration: none;
+  line-height: 1.1; transition: color .3s;
+}
+.mob-menu a:hover { color: var(--off-white); }
+.mob-menu-bottom {
+  display: flex; gap: 1.2rem; align-items: center; margin-top: 2.5rem;
+  padding-top: 2rem; border-top: 1px solid rgba(242,240,235,.08); width: 100%;
+}
+
+/* ─────────────────────────────────────
+   HERO
+───────────────────────────────────── */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+  padding: 7rem 1.5rem 5rem;
+}
+
+/* THE STAR */
+.star-container {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(800px, 100vw); height: min(800px, 100vw);
+  pointer-events: none;
+  opacity: 0;
+  animation: starAppear 1.2s 2s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes starAppear {
+  from { opacity: 0; transform: translate(-50%,-50%) scale(.75) rotate(-15deg); }
+  to   { opacity: 1; transform: translate(-50%,-50%) scale(1)   rotate(0deg);  }
+}
+.star-canvas {
+  width: 100%; height: 100%;
+  animation: starRotate 60s linear infinite;
+  will-change: transform;
+}
+@keyframes starRotate { to { transform: rotate(360deg); } }
+.star-glow-halo {
+  position: absolute; inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,.15) 0%, rgba(124,58,237,.05) 40%, transparent 70%);
+  animation: haloPulse 5s ease-in-out infinite;
+}
+@keyframes haloPulse {
+  0%,100% { opacity: .6; transform: scale(1); }
+  50%      { opacity: 1;  transform: scale(1.07); }
+}
+
+/* HERO CONTENT */
+.hero-inner {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-size: clamp(.58rem,.75vw,.7rem); font-weight: 600;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 2.2rem;
+  opacity: 0; animation: fadeUp .8s 2.3s both;
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 10vw, 9rem);
+  font-weight: 900; line-height: .9; letter-spacing: -.03em;
+  margin-bottom: 2.8rem;
+  opacity: 0; animation: fadeUp .9s 2.5s both;
+}
+.hero-h1 .l1 { display: block; color: var(--off-white); font-weight: 900; }
+.hero-h1 .l2 {
+  display: block; font-style: italic; font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(242,240,235,.4);
+}
+.hero-h1 .l3 { display: block; color: var(--off-white); font-weight: 900; }
+.hero-desc {
+  font-size: clamp(.82rem,1.4vw,.95rem); color: var(--muted);
+  line-height: 1.75; max-width: 440px; margin-bottom: 3rem;
+  opacity: 0; animation: fadeUp .8s 2.7s both;
+}
+.hero-btns {
+  display: flex; gap: .9rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp .8s 2.9s both;
+}
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--off-white); color: var(--black);
+  text-decoration: none; padding: 13px 30px; border-radius: 100px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  border: 1.5px solid var(--off-white);
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+}
+.btn-fill:hover { background: transparent; color: var(--off-white); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: transparent; color: rgba(242,240,235,.5);
+  text-decoration: none; padding: 13px 30px; border-radius: 100px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  border: 1.5px solid rgba(242,240,235,.15);
+  transition: all .35s cubic-bezier(.4,0,.2,1);
+}
+.btn-ghost:hover { border-color: var(--off-white); color: var(--off-white); }
+
+/* SCROLL INDICATOR */
+.scroll-ind {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  z-index: 2; opacity: 0; animation: fadeUp .8s 3.2s both;
+}
+.scroll-ind span {
+  font-size: .55rem; font-weight: 700; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--muted2);
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--muted2), transparent);
+  animation: scrollPulse 2s 3.6s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────
+   MARQUEE STRIPS
+───────────────────────────────────── */
+.marquee-band {
+  border-top: 1px solid rgba(242,240,235,.07);
+  border-bottom: 1px solid rgba(242,240,235,.07);
+  overflow: hidden; padding: 1.1rem 0;
+  position: relative; z-index: 10;
+}
+.marquee-band.on-dark { background: #0a0a0a; }
+.marquee-band.on-purple {
+  background: var(--purple);
+  border-color: transparent;
+}
+.marquee-track {
+  display: flex; width: max-content;
+  animation: mRun 22s linear infinite;
+}
+.marquee-track.rev { animation-direction: reverse; animation-duration: 18s; }
+@keyframes mRun { to { transform: translateX(-50%); } }
+.mi {
+  display: flex; align-items: center; gap: 1.4rem;
+  padding: 0 1.8rem; white-space: nowrap;
+  font-size: .65rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+  color: rgba(242,240,235,.3);
+}
+.marquee-band.on-purple .mi { color: rgba(255,255,255,.75); }
+.mi-sep {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+}
+.marquee-band.on-purple .mi-sep { background: rgba(255,255,255,.4); }
+
+/* ─────────────────────────────────────
+   STATS ROW
+───────────────────────────────────── */
+.stats-band {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid rgba(242,240,235,.07);
+  border-bottom: 1px solid rgba(242,240,235,.07);
+  position: relative; z-index: 10;
+}
+.stat-cell {
+  padding: clamp(2rem,4vw,3.5rem) clamp(1.5rem,3vw,2.5rem);
+  border-right: 1px solid rgba(242,240,235,.07);
+  transition: background .3s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--near-black); }
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem,5vw,4.2rem); font-weight: 900;
+  letter-spacing: -.03em; line-height: 1; margin-bottom: .35rem;
+  color: var(--off-white);
+}
+.stat-n em { font-style: normal; color: var(--accent); }
+.stat-l {
+  font-size: .62rem; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ─────────────────────────────────────
+   ABOUT SECTION
+───────────────────────────────────── */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem,7vw,8rem); align-items: start;
+  max-width: 1360px; margin: 0 auto;
+  padding: clamp(5rem,10vw,9rem) clamp(1.5rem,5vw,4rem);
+  position: relative; z-index: 10;
+}
+.about-l .sec-eyebrow {
+  font-size: .6rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2.5rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.about-l .sec-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--muted2); }
+.about-l h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem,5vw,4.8rem); font-weight: 900;
+  line-height: .97; letter-spacing: -.025em;
+}
+.about-l h2 em { font-style: italic; font-weight: 400; color: rgba(242,240,235,.45); }
+.about-r { padding-top: clamp(1rem,3vw,3rem); }
+.about-r p {
+  font-size: clamp(.88rem,1.5vw,1.02rem); color: rgba(242,240,235,.5);
+  line-height: 1.82; margin-bottom: 1.4rem;
+}
+.about-r p strong { color: var(--off-white); font-weight: 600; }
+.feat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(242,240,235,.07);
+  border-radius: 14px; overflow: hidden; gap: 1px;
+  background: rgba(242,240,235,.07);
+  margin-top: 3rem;
+}
+.feat-cell {
+  background: var(--black); padding: 1.8rem 1.5rem; transition: background .3s;
+}
+.feat-cell:hover { background: #0e0e0e; }
+.feat-ico { font-size: 1.3rem; margin-bottom: .7rem; }
+.feat-t { font-size: .8rem; font-weight: 700; margin-bottom: .25rem; }
+.feat-d { font-size: .72rem; color: var(--muted); line-height: 1.5; }
+
+/* ─────────────────────────────────────
+   PRICING SECTION
+───────────────────────────────────── */
+.pricing {
+  max-width: 1360px; margin: 0 auto;
+  padding: clamp(4rem,8vw,8rem) clamp(1.5rem,5vw,4rem);
+  position: relative; z-index: 10;
+}
+.pricing-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem,5vw,4rem);
+}
+.pricing-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem,5.5vw,5rem); font-weight: 900;
+  line-height: .95; letter-spacing: -.025em;
+}
+.pricing-head h2 em { font-style: italic; font-weight: 400; color: rgba(242,240,235,.45); }
+.pricing-head p { font-size: .85rem; color: var(--muted); max-width: 270px; line-height: 1.65; text-align: right; }
+/* Big calc */
+.big-calc {
+  border: 1px solid rgba(242,240,235,.08); border-radius: 18px; overflow: hidden;
+}
+.bc-cols { display: grid; grid-template-columns: 1fr 1fr; }
+.bc-col {
+  padding: clamp(2rem,4vw,2.8rem);
+  border-right: 1px solid rgba(242,240,235,.08);
+}
+.bc-col:last-child { border-right: none; }
+.bc-step-label {
+  display: flex; align-items: center; gap: .8rem;
+  font-size: .58rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.6rem;
+}
+.step-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 4px;
+  background: rgba(242,240,235,.07); font-size: .6rem; font-weight: 800;
+  color: rgba(242,240,235,.4);
+}
+.brand-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.brtile {
+  padding: 10px 22px; border-radius: 8px;
+  border: 1.5px solid rgba(242,240,235,.1);
+  font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--muted); background: transparent;
+  cursor: none; font-family: 'Inter', sans-serif;
+  transition: all .25s;
+}
+.brtile.on, .brtile:hover {
+  border-color: var(--off-white); color: var(--off-white);
+  background: rgba(242,240,235,.04);
+}
+.tyag-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tybtn {
+  padding: 8px 14px; border-radius: 7px;
+  border: 1px solid rgba(242,240,235,.09);
+  font-size: .72rem; font-weight: 600;
+  color: var(--muted); background: transparent;
+  cursor: none; font-family: 'Inter', sans-serif;
+  transition: all .25s;
+}
+.tybtn.on, .tybtn:hover {
+  border-color: rgba(167,139,250,.55); color: var(--accent);
+  background: rgba(124,58,237,.07);
+}
+.bc-result {
+  border-top: 1px solid rgba(242,240,235,.08);
+  padding: clamp(1.8rem,3.5vw,2.5rem) clamp(2rem,4vw,2.8rem);
+  background: #080808;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.price-display { display: flex; align-items: baseline; gap: .7rem; }
+.price-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem,7vw,5.5rem); font-weight: 900;
+  letter-spacing: -.04em; color: var(--off-white);
+  line-height: 1; transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+.price-unit { font-size: .95rem; font-weight: 600; color: var(--muted); }
+.btn-see-price {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--muted); background: none;
+  border: 1px solid rgba(242,240,235,.13);
+  border-radius: 100px; padding: 10px 22px;
+  cursor: none; font-family: 'Inter', sans-serif;
+  transition: all .3s;
+}
+.btn-see-price:hover { border-color: var(--off-white); color: var(--off-white); }
+
+/* ─────────────────────────────────────
+   GALLERY
+───────────────────────────────────── */
+.gallery {
+  max-width: 1360px; margin: 0 auto;
+  padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);
+  position: relative; z-index: 10;
+}
+.sec-head-row {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem,4vw,3rem);
+}
+.sec-head-row h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem,4.5vw,3.8rem); font-weight: 900;
+  letter-spacing: -.025em;
+}
+.sec-head-row h2 em { font-style: italic; font-weight: 400; color: rgba(242,240,235,.4); }
+.sec-head-row p { font-size: .8rem; color: var(--muted); max-width: 220px; line-height: 1.65; text-align: right; }
+.gal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: .7rem;
+}
+.gal-grid .gi:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gal-grid .gi:nth-child(5) { grid-column: span 2; }
+.gi {
+  border-radius: 10px; overflow: hidden; cursor: none;
+  position: relative; background: #0e0e0e;
+  border: 1px solid rgba(242,240,235,.06);
+}
+.gi img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(25%);
+  transition: transform .65s cubic-bezier(.4,0,.2,1), filter .65s;
+}
+.gi:hover { border-color: rgba(242,240,235,.2); }
+.gi:hover img { transform: scale(1.07); filter: grayscale(0%); }
+.gi-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 50%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 1rem;
+}
+.gi:hover .gi-overlay { opacity: 1; }
+.gi-overlay span {
+  font-size: .62rem; font-weight: 700; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--off-white);
+}
+
+/* ─────────────────────────────────────
+   FEEDBACKS
+───────────────────────────────────── */
+.feedbacks {
+  padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);
+  border-top: 1px solid rgba(242,240,235,.06);
+  position: relative; z-index: 10;
+}
+.feedbacks-inner { max-width: 1360px; margin: 0 auto; }
+.fb-row {
+  display: flex; gap: .9rem;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1rem; scrollbar-width: none;
+  margin-top: clamp(2rem,4vw,3rem);
+}
+.fb-row::-webkit-scrollbar { display: none; }
+.fb-card {
+  flex-shrink: 0; width: clamp(175px, 26vw, 235px);
+  border-radius: 11px; overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid rgba(242,240,235,.07);
+  background: #0a0a0a; transition: all .4s;
+}
+.fb-card:hover { transform: translateY(-5px); border-color: rgba(242,240,235,.22); }
+.fb-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; filter: grayscale(20%); transition: filter .4s; }
+.fb-card:hover img { filter: grayscale(0%); }
+/* TG strip */
+.tg-strip {
+  margin-top: 3rem;
+  border: 1px solid rgba(242,240,235,.08);
+  border-radius: 14px; background: #080808;
+  padding: clamp(2.5rem,5vw,3.5rem) clamp(2rem,5vw,3.5rem);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+}
+.tg-strip-left h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem,3.5vw,2.6rem); font-weight: 900;
+  letter-spacing: -.02em; line-height: 1.05; margin-bottom: .5rem;
+}
+.tg-strip-left h3 em { font-style: italic; font-weight: 400; color: rgba(242,240,235,.45); }
+.tg-strip-left p { font-size: .82rem; color: var(--muted); max-width: 380px; line-height: 1.65; }
+.btn-tg {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #229ed9; color: #fff;
+  text-decoration: none; padding: 13px 28px; border-radius: 100px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  transition: all .3s; flex-shrink: 0;
+}
+.btn-tg:hover { background: #1a88be; transform: translateY(-2px); }
+.tg-ico { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+/* ─────────────────────────────────────
+   CONTACT
+───────────────────────────────────── */
+.contact {
+  max-width: 1360px; margin: 0 auto;
+  padding: clamp(4rem,8vw,7rem) clamp(1.5rem,5vw,4rem);
+  position: relative; z-index: 10;
+}
+.con-cells {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  margin-top: clamp(2rem,4vw,3rem);
+  border: 1px solid rgba(242,240,235,.07);
+  border-radius: 14px; overflow: hidden;
+  gap: 1px; background: rgba(242,240,235,.07);
+}
+.con-cell {
+  background: var(--black); padding: clamp(2rem,4vw,2.8rem);
+  transition: background .3s;
+}
+.con-cell:hover { background: #0a0a0a; }
+.con-cell a { text-decoration: none; color: inherit; display: block; }
+.con-num {
+  font-size: .55rem; font-weight: 700; letter-spacing: .2em;
+  color: rgba(242,240,235,.18); margin-bottom: 2rem;
+}
+.con-icon-box {
+  width: 42px; height: 42px; border-radius: 9px;
+  border: 1px solid rgba(242,240,235,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1.1rem;
+}
+.con-title { font-size: .85rem; font-weight: 700; margin-bottom: .35rem; }
+.con-info { font-size: .75rem; color: var(--muted); line-height: 1.55; }
+.con-info.cyan { color: #38bdf8; }
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer {
+  border-top: 1px solid rgba(242,240,235,.07);
+  padding: clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem);
+  position: relative; z-index: 10;
+}
+.footer-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 3rem; flex-wrap: wrap; margin-bottom: clamp(3rem,5vw,4rem);
+}
+.footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: .9rem; }
+.footer-brand img { width: 32px; height: 32px; object-fit: contain; border-radius: 7px; }
+.footer-brand-name { font-size: .75rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.footer-tagline { font-size: .75rem; color: var(--muted); line-height: 1.65; max-width: 230px; }
+.footer-col h4 {
+  font-size: .57rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted2); margin-bottom: 1.1rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.footer-col a {
+  font-size: .77rem; color: rgba(242,240,235,.4);
+  text-decoration: none; transition: color .25s;
+}
+.footer-col a:hover { color: var(--off-white); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding-top: 2rem; border-top: 1px solid rgba(242,240,235,.06);
+}
+.footer-bottom p { font-size: .68rem; color: rgba(242,240,235,.22); }
+
+/* ─────────────────────────────────────
+   MODALS
+───────────────────────────────────── */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(0,0,0,.93); backdrop-filter: blur(18px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+  padding: 1rem;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  position: relative; max-width: min(560px,93vw); max-height: 92vh;
+  overflow-y: auto; border-radius: 14px;
+  background: #0c0c0c; border: 1px solid rgba(242,240,235,.1);
+  padding: 1.5rem;
+  transform: scale(.93) translateY(16px);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.modal-bg.open .modal-box { transform: scale(1) translateY(0); }
+.modal-box img { width: 100%; border-radius: 9px; display: block; }
+.modal-close {
+  position: absolute; top: .8rem; right: .8rem;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(242,240,235,.07); border: none;
+  color: var(--off-white); cursor: none; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s;
+}
+.modal-close:hover { background: rgba(242,240,235,.14); }
+.lb-pic { max-width: 93vw; max-height: 90vh; border-radius: 12px; display: block; }
+
+/* ─────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────── */
+.rv  { opacity: 0; transform: translateY(26px); transition: opacity .85s ease, transform .85s ease; }
+.rl  { opacity: 0; transform: translateX(-26px); transition: opacity .85s ease, transform .85s ease; }
+.rr  { opacity: 0; transform: translateX(26px);  transition: opacity .85s ease, transform .85s ease; }
+.in  { opacity: 1; transform: none; }
+.d1  { transition-delay: .1s !important; }
+.d2  { transition-delay: .2s !important; }
+.d3  { transition-delay: .3s !important; }
+.d4  { transition-delay: .4s !important; }
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media (max-width: 1100px) {
+  .about { grid-template-columns: 1fr; }
+  .stats-band { grid-template-columns: 1fr 1fr; }
+  .stat-cell { border-right: none; border-bottom: 1px solid rgba(242,240,235,.07); }
+  .stat-cell:nth-child(2n) { border-right: none; }
+  .gal-grid { grid-auto-rows: 180px; }
+  .footer-top { gap: 2rem; }
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cur-dot, .cur-ring { display: none; }
+  nav { mix-blend-mode: normal !important; background: rgba(0,0,0,.7) !important; backdrop-filter: blur(14px) !important; }
+  .nav-links, .lang-grp, .nav-tg { display: none; }
+  .ham { display: flex; }
+  .hero-h1 { font-size: clamp(2.8rem, 10vw, 5rem); }
+  .about { padding: 4rem 1.5rem; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .bc-cols { grid-template-columns: 1fr; }
+  .bc-col { border-right: none; border-bottom: 1px solid rgba(242,240,235,.08); }
+  .bc-col:last-child { border-bottom: none; }
+  .pricing-head { flex-direction: column; align-items: flex-start; }
+  .pricing-head p { text-align: left; max-width: none; }
+  .gal-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+  .gal-grid .gi:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gal-grid .gi:nth-child(5) { grid-column: span 2; }
+  .sec-head-row { flex-direction: column; align-items: flex-start; }
+  .sec-head-row p { text-align: left; max-width: none; }
+  .tg-strip { flex-direction: column; }
+  .con-cells { grid-template-columns: 1fr; gap: 0; }
+  .footer-top { flex-direction: column; gap: 2rem; }
+  .stats-band { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-h1 { font-size: 2.5rem; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-fill, .btn-ghost { width: 100%; max-width: 260px; justify-content: center; }
+  .gal-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 130px; }
+  .gal-grid .gi:nth-child(1) { grid-column: span 2; }
+  .fb-card { width: clamp(155px, 68vw, 200px); }
+  .bc-result { flex-direction: column; align-items: flex-start; }
+  .stats-band { grid-template-columns: 1fr 1fr; }
+}
+@media (hover: none) {
+  .gi:hover img { transform: none; }
+  .fb-card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSORS -->
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ══════════════════════════
+     INTRO LOADING SCREEN
+══════════════════════════ -->
+<div id="intro">
+  <!-- repeating name bg -->
+  <div class="intro-names" aria-hidden="true">
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+    <div class="intro-name-row">Munich Waka KZ</div>
+  </div>
+  <div class="intro-center">
+    <img src="logo.jpg" class="intro-logo" alt="Logo" onerror="this.style.display='none'">
+    <div class="intro-wordmark"><span>Munich Waka Shop KZ</span></div>
+  </div>
+  <div class="intro-counter" id="introNum">0%</div>
+  <div class="intro-progress-wrap">
+    <div class="intro-progress-bar" id="introBar"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     NAV
+══════════════════════════ -->
+<nav id="mainNav">
+  <a class="nav-brand" href="#home">
+    <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
+    <span class="nav-brand-text">Munich Waka KZ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about"     data-i="nav_about">О нас</a></li>
+    <li><a href="#pricing"   data-i="nav_pricing">Цены</a></li>
+    <li><a href="#gallery"   data-i="nav_gallery">Галерея</a></li>
+    <li><a href="#feedbacks" data-i="nav_feedbacks">Отзывы</a></li>
+    <li><a href="#contact"   data-i="nav_contact">Контакт</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-grp">
+      <button class="lbtn on" id="lRU" onclick="setLang('ru')">RU</button>
+      <button class="lbtn"    id="lKZ" onclick="setLang('kz')">KZ</button>
+    </div>
+    <a href="https://t.me/muhich_kz" target="_blank" rel="noopener" class="nav-tg">✈ Telegram</a>
+    <button class="ham" id="hamBtn" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about"     data-i="nav_about"     onclick="closeMob()">О нас</a>
+  <a href="#pricing"   data-i="nav_pricing"   onclick="closeMob()">Цены</a>
+  <a href="#gallery"   data-i="nav_gallery"   onclick="closeMob()">Галерея</a>
+  <a href="#feedbacks" data-i="nav_feedbacks" onclick="closeMob()">Отзывы</a>
+  <a href="#contact"   data-i="nav_contact"   onclick="closeMob()">Контакт</a>
+  <div class="mob-menu-bottom">
+    <button class="lbtn on" id="mlRU" onclick="setLang('ru')">RU</button>
+    <button class="lbtn"    id="mlKZ" onclick="setLang('kz')">KZ</button>
+    <a href="https://t.me/muhich_kz" target="_blank" rel="noopener"
+       class="nav-tg" onclick="closeMob()">✈ Telegram</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════
+     HERO
+══════════════════════════ -->
+<section class="hero" id="home">
+
+  <!-- BIG STAR -->
+  <div class="star-container" id="starCont">
+    <div class="star-glow-halo"></div>
+    <svg class="star-canvas" id="starSvg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#a78bfa" stop-opacity=".9"/>
+          <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%"   stop-color="#7c3aed"/>
+          <stop offset="50%"  stop-color="#a78bfa"/>
+          <stop offset="100%" stop-color="#06b6d4"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#06b6d4"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <!-- 8 main spokes -->
+      <g opacity=".22" stroke-width="1.2">
+        <line x1="300" y1="15"  x2="300" y2="585" stroke="url(#lg1)"/>
+        <line x1="15"  y1="300" x2="585" y2="300" stroke="url(#lg1)"/>
+        <line x1="70"  y1="70"  x2="530" y2="530" stroke="url(#lg2)"/>
+        <line x1="530" y1="70"  x2="70"  y2="530" stroke="url(#lg2)"/>
+      </g>
+      <!-- secondary diagonal spokes softer -->
+      <g opacity=".1" stroke-width=".8">
+        <line x1="300" y1="15"  x2="530" y2="530" stroke="#a78bfa"/>
+        <line x1="300" y1="15"  x2="70"  y2="530" stroke="#a78bfa"/>
+        <line x1="15"  y1="300" x2="530" y2="70"  stroke="#a78bfa"/>
+        <line x1="585" y1="300" x2="70"  y2="70"  stroke="#a78bfa"/>
+        <line x1="300" y1="585" x2="530" y2="70"  stroke="#06b6d4"/>
+        <line x1="300" y1="585" x2="70"  y2="70"  stroke="#06b6d4"/>
+        <line x1="15"  y1="300" x2="530" y2="530" stroke="#06b6d4"/>
+        <line x1="585" y1="300" x2="70"  y2="530" stroke="#06b6d4"/>
+      </g>
+      <!-- Concentric circles -->
+      <circle cx="300" cy="300" r="268" stroke="url(#lg1)" stroke-width=".8"  stroke-dasharray="3 9"  opacity=".18"/>
+      <circle cx="300" cy="300" r="200" stroke="url(#lg2)" stroke-width=".7"  stroke-dasharray="2 12" opacity=".14"/>
+      <circle cx="300" cy="300" r="130" stroke="url(#lg1)" stroke-width=".6"  stroke-dasharray="1 8"  opacity=".12"/>
+      <circle cx="300" cy="300" r="65"  stroke="#a78bfa"   stroke-width=".5"  opacity=".1"/>
+      <!-- Centre dot glow -->
+      <circle cx="300" cy="300" r="5" fill="url(#lg1)" opacity=".7"/>
+      <circle cx="300" cy="300" r="12" fill="url(#rg1)" opacity=".4"/>
+      <!-- Diamond tips on 8 points -->
+      <g fill="#a78bfa" opacity=".55">
+        <polygon points="300,15  307,32  300,50  293,32"/>
+        <polygon points="300,550 307,567 300,585 293,567"/>
+        <polygon points="15,300  32,307  50,300  32,293"/>
+        <polygon points="550,300 567,307 585,300 567,293"/>
+        <polygon points="70,70   80,85   95,95   80,80"/>
+        <polygon points="505,505 520,515 530,530 515,520"/>
+        <polygon points="530,70  520,85  505,95  520,80"/>
+        <polygon points="95,505  80,520  70,530  85,515"/>
+      </g>
+      <!-- Tick marks -->
+      <g stroke="#a78bfa" stroke-width="1.8" opacity=".3">
+        <line x1="300" y1="15"  x2="300" y2="35"/>
+        <line x1="300" y1="565" x2="300" y2="585"/>
+        <line x1="15"  y1="300" x2="35"  y2="300"/>
+        <line x1="565" y1="300" x2="585" y2="300"/>
+        <line x1="70"  y1="70"  x2="84"  y2="84"/>
+        <line x1="516" y1="516" x2="530" y2="530"/>
+        <line x1="530" y1="70"  x2="516" y2="84"/>
+        <line x1="84"  y1="516" x2="70"  y2="530"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- HERO TEXT -->
+  <div class="hero-inner">
+    <p class="hero-eyebrow" data-i="hero_eyebrow">Казахстан &nbsp;·&nbsp; Алматы &nbsp;·&nbsp; Астана</p>
+    <h1 class="hero-h1">
+      <span class="l1" data-i="hero_l1">Munich Waka</span>
+      <span class="l2" data-i="hero_l2">Shop KZ</span>
+      <span class="l3" data-i="hero_l3">Лидер рынка</span>
+    </h1>
+    <p class="hero-desc" data-i="hero_desc">
+      Крупнейший оптово-розничный магазин одноразовых электронных сигарет в Казахстане. Оригинальная продукция, прямые поставки.
+    </p>
+    <div class="hero-btns">
+      <a href="#pricing"   class="btn-fill"  data-i="hero_cta">Узнать цены →</a>
+      <a href="https://t.me/muhich_kz" target="_blank" rel="noopener"
+         class="btn-ghost" data-i="hero_tg">✈ Telegram</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span data-i="scroll_hint">Прокрутите</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE 1 ── -->
+<div class="marquee-band on-dark" aria-hidden="true">
+  <div class="marquee-track" id="mq1"></div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-band">
+  <div class="stat-cell rv">
+    <div class="stat-n" data-counter="1000" data-suffix="+">0+</div>
+    <div class="stat-l" data-i="st1">Клиентов</div>
+  </div>
+  <div class="stat-cell rv d1">
+    <div class="stat-n" data-counter="500" data-suffix="+">0+</div>
+    <div class="stat-l" data-i="st2">Отзывов</div>
+  </div>
+  <div class="stat-cell rv d2">
+    <div class="stat-n" data-counter="2">0</div>
+    <div class="stat-l" data-i="st3">Города</div>
+  </div>
+  <div class="stat-cell rv d3">
+    <div class="stat-n">100<em>%</em></div>
+    <div class="stat-l" data-i="st4">Оригинал</div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about">
+    <div class="about-l rl">
+      <p class="sec-eyebrow" data-i="about_tag">О компании</p>
+      <h2 data-i="about_h2">Лидер рынка<br>с <em>прямыми</em><br>поставками</h2>
+    </div>
+    <div class="about-r rr">
+      <p data-i="about_p1">Munich Waka KZ — один из <strong>крупнейших магазинов</strong> электронных одноразовых сигарет в Казахстане. Мы работаем по городам Алматы и Астана, обеспечивая клиентов качественной продукцией как в розницу, так и оптом.</p>
+      <p data-i="about_p2">Наша команда выстроила <strong>прямые поставки</strong> с проверенных фабрик России — стабильное наличие товара, широкий ассортимент и конкурентные цены.</p>
+      <p data-i="about_p3"><strong>Munich Waka KZ — надёжность, масштаб и качество, которым доверяют.</strong></p>
+      <div class="feat-grid rv d2">
+        <div class="feat-cell">
+          <div class="feat-ico">🏭</div>
+          <div class="feat-t" data-i="ft1">Прямые поставки</div>
+          <div class="feat-d" data-i="fd1">С проверенных фабрик России</div>
+        </div>
+        <div class="feat-cell">
+          <div class="feat-ico">📦</div>
+          <div class="feat-t" data-i="ft2">Опт и розница</div>
+          <div class="feat-d" data-i="fd2">Гибкие условия для всех</div>
+        </div>
+        <div class="feat-cell">
+          <div class="feat-ico">⚡</div>
+          <div class="feat-t" data-i="ft3">Быстрая доставка</div>
+          <div class="feat-d" data-i="fd3">По всему Казахстану</div>
+        </div>
+        <div class="feat-cell">
+          <div class="feat-ico">✅</div>
+          <div class="feat-t" data-i="ft4">100% Оригинал</div>
+          <div class="feat-d" data-i="fd4">Гарантия подлинности</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE 2 (purple) ── -->
+<div class="marquee-band on-purple" aria-hidden="true">
+  <div class="marquee-track rev" id="mq2"></div>
+</div>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="pricing">
+    <div class="pricing-head rv">
+      <h2 data-i="price_h2">Калькулятор<br><em>цен</em></h2>
+      <p data-i="price_sub">Выберите бренд и количество тяг — цена появится мгновенно</p>
+    </div>
+    <div class="big-calc rv d1">
+      <div class="bc-cols">
+        <div class="bc-col">
+          <div class="bc-step-label">
+            <span class="step-badge">01</span>
+            <span data-i="calc_b">Бренд</span>
+          </div>
+          <div class="brand-row">
+            <button class="brtile on" onclick="setBrand('waka',this)">WAKA</button>
+            <button class="brtile" onclick="setBrand('elf',this)">ELF PLANET</button>
+          </div>
+        </div>
+        <div class="bc-col">
+          <div class="bc-step-label">
+            <span class="step-badge">02</span>
+            <span data-i="calc_t">Тяг (затяжек)</span>
+          </div>
+          <div class="tyag-grid" id="tyagGrid"></div>
+        </div>
+      </div>
+      <div class="bc-result">
+        <div class="price-display">
+          <div class="price-big" id="priceBig">—</div>
+          <div class="price-unit" id="priceUnit" data-i="calc_tg">тг</div>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+          <button class="btn-see-price" onclick="openModal('pmModal')">
+            📋 <span data-i="calc_full">Полный прайс</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="gallery">
+    <div class="sec-head-row rv">
+      <h2 data-i="gal_h2">Наша <em>галерея</em></h2>
+      <p data-i="gal_sub">Оригинальная продукция WAKA и ELF PLANET</p>
+    </div>
+    <div class="gal-grid rv d1" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- ── FEEDBACKS ── -->
+<section id="feedbacks">
+  <div class="feedbacks">
+    <div class="feedbacks-inner">
+      <div class="sec-head-row rv">
+        <h2 data-i="fb_h2">Что говорят <em>клиенты</em></h2>
+        <p data-i="fb_sub">Реальные отзывы наших покупателей</p>
+      </div>
+      <div class="fb-row rv d1" id="fbRow"></div>
+      <div class="tg-strip rv d2">
+        <div class="tg-strip-left">
+          <h3 data-i="tg_h3">Больше отзывов<br><em>в Telegram</em></h3>
+          <p data-i="tg_p">Живые отзывы, актуальный прайс и новинки в нашем канале</p>
+        </div>
+        <a href="https://t.me/muhich_kz" target="_blank" rel="noopener" class="btn-tg">
+          <svg class="tg-ico" viewBox="0 0 24 24">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/>
+          </svg>
+          <span data-i="tg_btn">Telegram канал</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact">
+    <div class="rv">
+      <p class="sec-eyebrow" style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:1rem;margin-bottom:1rem;" data-i="con_tag">
+        <span style="display:inline-block;width:36px;height:1px;background:var(--muted2);flex-shrink:0;"></span>
+        Контакты
+      </p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.8rem);font-weight:900;letter-spacing:-.025em;">
+        <span data-i="con_h2a">Свяжитесь</span>
+        <em style="font-style:italic;font-weight:400;color:rgba(242,240,235,.4);"> <span data-i="con_h2b">с нами</span></em>
+      </h2>
+    </div>
+    <div class="con-cells rv d1">
+      <div class="con-cell">
+        <div class="con-num">01</div>
+        <div class="con-icon-box">📍</div>
+        <div class="con-title" data-i="cc1t">Города</div>
+        <div class="con-info">Алматы &amp; Астана</div>
+      </div>
+      <div class="con-cell">
+        <div class="con-num">02</div>
+        <div class="con-icon-box">📦</div>
+        <div class="con-title" data-i="cc2t">Доставка</div>
+        <div class="con-info" data-i="cc2i">По всему Казахстану</div>
+      </div>
+      <div class="con-cell">
+        <div class="con-num">03</div>
+        <a href="https://t.me/muhich_kz" target="_blank" rel="noopener">
+          <div class="con-icon-box">✈️</div>
+          <div class="con-title">Telegram</div>
+          <div class="con-info cyan">@muhich_kz</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">
+        <img src="logo.jpg" alt="Logo" onerror="this.style.display='none'">
+        <span class="footer-brand-name">Munich Waka KZ</span>
+      </div>
+      <p class="footer-tagline" data-i="ft_tag">Крупнейший магазин электронных сигарет в Казахстане. Оптом и в розницу.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i="ft_nav">Навигация</h4>
+      <ul>
+        <li><a href="#about"     data-i="nav_about">О нас</a></li>
+        <li><a href="#pricing"   data-i="nav_pricing">Цены</a></li>
+        <li><a href="#gallery"   data-i="nav_gallery">Галерея</a></li>
+        <li><a href="#feedbacks" data-i="nav_feedbacks">Отзывы</a></li>
+        <li><a href="#contact"   data-i="nav_contact">Контакт</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i="ft_cities">Города</h4>
+      <ul>
+        <li><a href="#">Алматы</a></li>
+        <li><a href="#">Астана</a></li>
+        <li><a href="https://t.me/muhich_kz" target="_blank">Telegram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Munich Waka Shop KZ. <span data-i="ft_rights">Все права защищены.</span></p>
+    <p data-i="ft_warn">Продажа лицам старше 18 лет.</p>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-bg" id="pmModal" onclick="closeBg(event,'pmModal')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('pmModal')">×</button>
+    <img src="pricelist.jpeg" alt="Price List">
+  </div>
+</div>
+<div class="modal-bg" id="lbModal" onclick="closeBg(event,'lbModal')">
+  <button class="modal-close" style="position:fixed;top:1rem;right:1rem" onclick="closeModal('lbModal')">×</button>
+  <img class="lb-pic" id="lbPic" src="" alt="">
+</div>
+
+<script>
+// ══════════════════════════════════
+// CUSTOM CURSOR
+// ══════════════════════════════════
+(function(){
+  if(window.innerWidth<=768)return;
+  const dot=document.getElementById('curDot');
+  const ring=document.getElementById('curRing');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  const hoverEls=()=>document.querySelectorAll('a,button,[class*="btn"],[class*="tile"],[class*="brtile"],[class*="tybtn"],[class*="gi"],[class*="fb-card"]');
+  function trackHover(){
+    hoverEls().forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('hov'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('hov'));
+    });
+  }
+  (function loop(){
+    dot.style.left=mx+'px';dot.style.top=my+'px';
+    rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  setTimeout(trackHover,500);
+})();
+
+// ══════════════════════════════════
+// INTRO
+// ══════════════════════════════════
+(function(){
+  const num=document.getElementById('introNum');
+  const bar=document.getElementById('introBar');
+  const intro=document.getElementById('intro');
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.floor(Math.random()*7)+2;
+    if(p>=100){p=100;clearInterval(iv);}
+    num.textContent=p+'%';
+    bar.style.width=p+'%';
+  },28);
+  setTimeout(()=>{
+    intro.classList.add('intro-exit');
+    setTimeout(()=>{intro.style.display='none';},800);
+  },2200);
+})();
+
+// ══════════════════════════════════
+// STAR PARALLAX (mouse + scroll)
+// ══════════════════════════════════
+const starCont=document.getElementById('starCont');
+const starSvg=document.getElementById('starSvg');
+let rotDeg=0,lastT=0;
+(function spinStar(t){
+  const dt=(t-lastT)/1000;lastT=t;
+  rotDeg+=dt*6; // 6 deg/sec
+  if(window.innerWidth>768){
+    // mouse offset applied inside mousemove, so just rotate here
+  }
+  starSvg.style.transform=`rotate(${rotDeg}deg)`;
+  requestAnimationFrame(spinStar);
+})(0);
+
+let mxStar=0,myStar=0;
+window.addEventListener('mousemove',e=>{
+  mxStar=(e.clientX-window.innerWidth/2)*0.02;
+  myStar=(e.clientY-window.innerHeight/2)*0.02;
+});
+
+let stk=false;
+window.addEventListener('scroll',()=>{
+  if(stk)return;stk=true;
+  requestAnimationFrame(()=>{
+    const sy=window.scrollY;
+    starCont.style.transform=`translate(calc(-50% + ${mxStar}px), calc(-50% + ${sy*.3+myStar}px))`;
+    stk=false;
+  });
+},{passive:true});
+
+window.addEventListener('mousemove',()=>{
+  starCont.style.transform=`translate(calc(-50% + ${mxStar}px), calc(-50% + ${window.scrollY*.3+myStar}px))`;
+});
+
+// ══════════════════════════════════
+// NAV
+// ══════════════════════════════════
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('mainNav');
+  if(window.scrollY>70){
+    nav.classList.add('solid');
+  } else {
+    nav.classList.remove('solid');
+  }
+},{passive:true});
+
+// ══════════════════════════════════
+// MOBILE MENU
+// ══════════════════════════════════
+function toggleMob(){
+  const m=document.getElementById('mobMenu'),h=document.getElementById('hamBtn');
+  const o=m.classList.toggle('open');h.classList.toggle('x',o);
+  document.body.style.overflow=o?'hidden':'';
+}
+function closeMob(){
+  document.getElementById('mobMenu').classList.remove('open');
+  document.getElementById('hamBtn').classList.remove('x');
+  document.body.style.overflow='';
+}
+
+// ══════════════════════════════════
+// MARQUEE BUILD
+// ══════════════════════════════════
+function buildMarquee(id,items){
+  const el=document.getElementById(id);
+  let h='';
+  for(let i=0;i<2;i++) items.forEach(t=>{
+    h+=`<span class="mi">${t}<span class="mi-sep"></span></span>`;
+  });
+  el.innerHTML=h;
+}
+buildMarquee('mq1',['WAKA','ELF PLANET','Алматы','Астана','Казахстан','Оригинал','Опт','Розница','Munich Waka KZ','BOOST','soPro 20000']);
+buildMarquee('mq2',['Прямые поставки','Быстрая доставка','100% Оригинал','Лучшие цены','Надёжный партнёр','WAKA SMASH','ELF PLANET','XLand 35000']);
+
+// ══════════════════════════════════
+// I18N
+// ══════════════════════════════════
+const T={
+  ru:{
+    nav_about:'О нас',nav_pricing:'Цены',nav_gallery:'Галерея',
+    nav_feedbacks:'Отзывы',nav_contact:'Контакт',
+    hero_eyebrow:'Казахстан · Алматы · Астана',
+    hero_l1:'Munich Waka',hero_l2:'Shop KZ',hero_l3:'Лидер рынка',
+    hero_desc:'Крупнейший оптово-розничный магазин одноразовых электронных сигарет в Казахстане. Оригинальная продукция, прямые поставки.',
+    hero_cta:'Узнать цены →',hero_tg:'✈ Telegram',
+    scroll_hint:'Прокрутите',
+    st1:'Клиентов',st2:'Отзывов',st3:'Города',st4:'Оригинал',
+    about_tag:'О компании',
+    about_h2:'Лидер рынка<br>с <em>прямыми</em><br>поставками',
+    about_p1:'Munich Waka KZ — один из <strong>крупнейших магазинов</strong> электронных одноразовых сигарет в Казахстане. Мы работаем по городам Алматы и Астана, обеспечивая клиентов качественной продукцией как в розницу, так и оптом.',
+    about_p2:'Наша команда выстроила <strong>прямые поставки</strong> с проверенных фабрик России — стабильное наличие товара, широкий ассортимент и конкурентные цены.',
+    about_p3:'<strong>Munich Waka KZ — надёжность, масштаб и качество, которым доверяют.</strong>',
+    ft1:'Прямые поставки',fd1:'С проверенных фабрик России',
+    ft2:'Опт и розница',fd2:'Гибкие условия для всех',
+    ft3:'Быстрая доставка',fd3:'По всему Казахстану',
+    ft4:'100% Оригинал',fd4:'Гарантия подлинности',
+    price_h2:'Калькулятор<br><em>цен</em>',
+    price_sub:'Выберите бренд и количество тяг — цена появится мгновенно',
+    calc_b:'Бренд',calc_t:'Тяг (затяжек)',calc_tg:'тг',calc_full:'Полный прайс',
+    gal_h2:'Наша <em>галерея</em>',gal_sub:'Оригинальная продукция WAKA и ELF PLANET',
+    fb_h2:'Что говорят <em>клиенты</em>',fb_sub:'Реальные отзывы наших покупателей',
+    tg_h3:'Больше отзывов<br><em>в Telegram</em>',
+    tg_p:'Живые отзывы, актуальный прайс и новинки в нашем канале',
+    tg_btn:'Telegram канал',
+    con_tag:'Контакты',con_h2a:'Свяжитесь',con_h2b:'с нами',
+    cc1t:'Города',cc2t:'Доставка',cc2i:'По всему Казахстану',
+    ft_tag:'Крупнейший магазин электронных сигарет в Казахстане. Оптом и в розницу.',
+    ft_nav:'Навигация',ft_cities:'Города',
+    ft_rights:'Все права защищены.',ft_warn:'Продажа лицам старше 18 лет.'
+  },
+  kz:{
+    nav_about:'Біз туралы',nav_pricing:'Бағалар',nav_gallery:'Галерея',
+    nav_feedbacks:'Пікірлер',nav_contact:'Байланыс',
+    hero_eyebrow:'Қазақстан · Алматы · Астана',
+    hero_l1:'Munich Waka',hero_l2:'Shop KZ',hero_l3:'Нарық көшбасшысы',
+    hero_desc:'Қазақстандағы бір рет қолданылатын электронды темекілердің ең ірі дүкені. Түпнұсқа өнім, тікелей жеткізу.',
+    hero_cta:'Бағаны білу →',hero_tg:'✈ Telegram',
+    scroll_hint:'Жылжытыңыз',
+    st1:'Клиент',st2:'Пікір',st3:'Қала',st4:'Түпнұсқа',
+    about_tag:'Компания туралы',
+    about_h2:'Нарық көшбасшысы<br><em>тікелей</em><br>жеткізумен',
+    about_p1:'Munich Waka KZ — Қазақстандағы электронды бір рет қолданылатын темекілердің <strong>ең ірі дүкендерінің</strong> бірі. Алматы және Астана қалаларында жұмыс істейміз.',
+    about_p2:'Біздің команда Ресейдің тексерілген зауыттарынан <strong>тікелей жеткізуді</strong> орнатты — тауардың тұрақты болуын, кең ассортиментін кепілдендіреміз.',
+    about_p3:'<strong>Munich Waka KZ — сенімділік, масштаб және сапа.</strong>',
+    ft1:'Тікелей жеткізу',fd1:'Тексерілген зауыттардан',
+    ft2:'Көтерме және бөлшек',fd2:'Барлығы үшін шарттар',
+    ft3:'Жылдам жеткізу',fd3:'Бүкіл Қазақстан бойынша',
+    ft4:'100% Түпнұсқа',fd4:'Шынайылық кепілдігі',
+    price_h2:'Баға<br><em>калькуляторы</em>',
+    price_sub:'Бренд пен тартуды таңдаңыз — баға бірден пайда болады',
+    calc_b:'Бренд',calc_t:'Тарту саны',calc_tg:'тг',calc_full:'Толық баға',
+    gal_h2:'Біздің <em>галерея</em>',gal_sub:'WAKA және ELF PLANET түпнұсқа өнімдері',
+    fb_h2:'Клиенттер <em>не дейді</em>',fb_sub:'Сатып алушылардың нақты пікірлері',
+    tg_h3:'Telegram-да<br><em>тағы пікірлер</em>',
+    tg_p:'Тікелей пікірлер, ағымдағы баға және жаңалықтар арнамызда',
+    tg_btn:'Telegram арна',
+    con_tag:'Байланыс',con_h2a:'Бізбен',con_h2b:'байланысыңыз',
+    cc1t:'Қалалар',cc2t:'Жеткізу',cc2i:'Бүкіл Қазақстан бойынша',
+    ft_tag:'Қазақстандағы электронды темекілердің ең ірі дүкені. Көтерме және бөлшек.',
+    ft_nav:'Навигация',ft_cities:'Қалалар',
+    ft_rights:'Барлық құқықтар қорғалған.',ft_warn:'18 жастан асқандарға сату.'
+  }
+};
+let lang='ru';
+function setLang(l){
+  lang=l;
+  ['lRU','lKZ','mlRU','mlKZ'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const isRU=id==='lRU'||id==='mlRU';
+    el.classList.toggle('on',isRU?l==='ru':l==='kz');
+  });
+  apply();buildTyag();updatePrice();
+}
+function apply(){
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k=el.getAttribute('data-i');
+    if(T[lang][k]!==undefined) el.innerHTML=T[lang][k];
+  });
+}
+
+// ══════════════════════════════════
+// PRICE CALCULATOR
+// ══════════════════════════════════
+const PD={
+  waka:{38000:22000,30000:19000,28000:17000,25000:15000,20000:15000,15000:13000,10000:12000,8000:9500,6000:7500},
+  elf:{30000:18000,25000:17000,23000:15000,18000:14000,15000:12000,10000:11000,7000:9000,5000:8000}
+};
+let brand='waka',selTyag=null;
+function setBrand(b,btn){
+  brand=b;selTyag=null;
+  document.querySelectorAll('.brtile').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');buildTyag();updatePrice();
+}
+function buildTyag(){
+  const g=document.getElementById('tyagGrid');g.innerHTML='';
+  Object.keys(PD[brand]).map(Number).sort((a,b)=>b-a).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='tybtn'+(selTyag===k?' on':'');
+    b.textContent=k.toLocaleString('ru-RU');
+    b.onclick=()=>{
+      selTyag=k;
+      document.querySelectorAll('.tybtn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');updatePrice();
+    };
+    g.appendChild(b);
+  });
+}
+function updatePrice(){
+  const el=document.getElementById('priceBig');
+  document.getElementById('priceUnit').textContent=T[lang].calc_tg;
+  if(selTyag&&PD[brand][selTyag]){
+    el.style.transform='scale(1.07)';
+    setTimeout(()=>el.style.transform='scale(1)',260);
+    el.textContent=PD[brand][selTyag].toLocaleString('ru-RU');
+  } else el.textContent='—';
+}
+
+// ══════════════════════════════════
+// GALLERY & FEEDBACKS
+// ══════════════════════════════════
+['GALLERY1.jpeg','GALLERY2.jpeg','GALLERY3.jpeg','GALLERY4.jpeg',
+ 'GALLERY5.jpeg','GALLERY6.jpeg','GALLERY7.jpeg'].forEach(s=>{
+  const d=document.createElement('div');d.className='gi';
+  d.innerHTML=`<img src="${s}" alt="" loading="lazy">
+    <div class="gi-overlay"><span>Открыть ↗</span></div>`;
+  d.addEventListener('click',()=>openLB(s));
+  document.getElementById('galGrid').appendChild(d);
+});
+['feedback1.jpeg','feedback2.jpeg','feedback3.jpeg',
+ 'feedback4.jpeg','feedback5.jpeg','feedback6.jpeg'].forEach(s=>{
+  const d=document.createElement('div');d.className='fb-card';
+  d.innerHTML=`<img src="${s}" alt="" loading="lazy">`;
+  document.getElementById('fbRow').appendChild(d);
+});
+
+// ══════════════════════════════════
+// MODALS
+// ══════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeBg(e,id){if(e.target.id===id)closeModal(id);}
+function openLB(src){document.getElementById('lbPic').src=src;openModal('lbModal');}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal('lbModal');closeModal('pmModal');}
+});
+
+// ══════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════
+const revObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}
+}),{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv,.rl,.rr').forEach(el=>revObs.observe(el));
+
+// ══════════════════════════════════
+// COUNTER ANIMATION
+// ══════════════════════════════════
+let cDone=false;
+const cObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!cDone){
+    cDone=true;
+    document.querySelectorAll('[data-counter]').forEach(el=>{
+      const t=parseInt(el.dataset.counter),suf=el.dataset.suffix||'';
+      const s0=performance.now(),dur=1500;
+      (function step(now){
+        const p=Math.min((now-s0)/dur,1),e=1-Math.pow(1-p,3);
+        el.textContent=Math.floor(e*t).toLocaleString('ru-RU')+suf;
+        if(p<1)requestAnimationFrame(step);
+      })(s0);
+    });
+  }
+},{threshold:.3});
+const fc=document.querySelector('[data-counter]');
+if(fc)cObs.observe(fc.closest('section,.stats-band')||fc);
+
+// ══════════════════════════════════
+// INIT
+// ══════════════════════════════════
+buildTyag();apply();
+</script>
+</body>
+</html>
